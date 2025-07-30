@@ -1,0 +1,80 @@
+.loader-container {
+  width: 100px;
+  height: 100px;
+  background-color: #2C2C2C;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.triangle {
+  width: 60px;
+  height: 60px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+.triangle path {
+  stroke: #fff;
+  stroke-width: 3;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 150;
+  stroke-dashoffset: 150;
+  animation: drawTriangle 2.2s ease-in-out infinite;
+}
+
+.dot {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #fff;
+  border-radius: 50%;
+  z-index: 2;
+  animation: moveDot 1.8s ease-in-out infinite;
+}
+
+@keyframes drawTriangle {
+  0% {
+    stroke-dashoffset: 150;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes moveDot {
+  0% {
+    top: 30px;
+    left: 50px;
+  }
+  16.66% {
+    top: 40px;
+    left: 58px;
+  }
+  33.33% {
+    top: 70px;
+    left: 70px;
+  }
+  50% {
+    top: 70px;
+    left: 50px;
+  }
+  66.66% {
+    top: 70px;
+    left: 30px;
+  }
+  83.33% {
+    top: 40px;
+    left: 42px;
+  }
+  100% {
+    top: 30px;
+    left: 50px;
+  }
+}

@@ -1,0 +1,83 @@
+.artifact-list {
+    padding: 0;
+    display: grid;
+    gap: 30px;
+
+}
+
+.artifact-list li {
+    background: #fff;
+    border: 1px solid #f8f8f8;   /* even lighter border */
+    transition: box-shadow 0.2s;
+    overflow: hidden;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.artifact-list button {
+    width: 100%;
+    height: 240px; /* fixed height for all cards */
+    background: #fff;
+    border: 5px solid #f8f8f8;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    transition: box-shadow 0.5s ease;
+}
+
+.artifact-list button:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.artifact-image-container {
+    width: 220px;
+    height: 180px; /* fixed height for all images */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.artifact-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+
+.artifact-list h2 {
+    font-size: 1rem;
+    color: #020203;
+    margin: 16px 0 16px 0;
+    text-align: center;
+    display: block;
+}
+
+.artifact-list li:hover h2 {
+    color: #0d3c6e;
+}
+
+@media (min-width: 900px) {
+    .artifact-list {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+    .artifact-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 599px) {
+    .artifact-list {
+        grid-template-columns: 1fr;
+    }
+}
