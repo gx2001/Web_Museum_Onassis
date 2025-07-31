@@ -1,24 +1,18 @@
-import { useState , useEffect } from 'react';
+import {useState, useEffect} from 'react';
 import ThumbnailSwiper from './SwiperImagesView.jsx';
-import { ReactImageTurntable } from 'react-image-turntable';
-import { SERVER_URL, GET_ALL_ARTEFACTS, GET_SVG_MAP } from '../../../links/links.js';
+import {ReactImageTurntable} from 'react-image-turntable';
+import {SERVER_URL} from '../../../links/links.js';
 import LoadingSpinner from '../../loading-spinner/LoadingSpinner.jsx';
 import './styles/images-view.css';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
-
-
 export default function ImagesView({artifact}) {
-
-
     const [selectedImageIndex, setSelectedImageIndex] = useState(0);
-    const [selectedImageType, setSelectedImageType] = useState('thumbnail'); 
+    const [selectedImageType, setSelectedImageType] = useState('thumbnail');
     const [imageLoaded, setImageLoaded] = useState(false);
-    const [spinImageLoaded, setSpinImageLoaded] = useState(false);
-    const [allSpinImageLoaded , setAllSpinImagesLoaded] = useState(false);
-
+    const [allSpinImageLoaded, setAllSpinImagesLoaded] = useState(false);
 
     useEffect(() => {
         function preloadSpinImages() {
@@ -37,11 +31,11 @@ export default function ImagesView({artifact}) {
                 })
                 .catch(error => {
                     console.error('Failed to preload some spin images:', error);
-                    setAllSpinImagesLoaded(true); 
+                    setAllSpinImagesLoaded(true);
                 });
         }
 
-        if (artifact && artifact.spinImages && artifact.spinImages.length > 0 ){
+        if (artifact && artifact.spinImages && artifact.spinImages.length > 0) {
             preloadSpinImages();
         }
     }, [artifact]);
@@ -59,24 +53,16 @@ export default function ImagesView({artifact}) {
 
     function handleSpinImageClick() {
         setSelectedImageType('spin');
-        setSpinImageLoaded(false);
     }
 
     function handleImageLoad() {
         setImageLoaded(true);
     }
 
-    function handleSpinImageLoaded() {
-        setTimeout(() => {
-            setSpinImageLoaded(true);
-        }, 1000);
-    }
-
-    
     let thumbnailUrl = null;
     if (artifact.thumbnail) {
-        thumbnailUrl = artifact.thumbnail.startsWith('http') 
-            ? artifact.thumbnail 
+        thumbnailUrl = artifact.thumbnail.startsWith('http')
+            ? artifact.thumbnail
             : SERVER_URL + artifact.thumbnail;
     }
 
@@ -86,66 +72,63 @@ export default function ImagesView({artifact}) {
 
 
     return (
-            <div className="images-view-container">
-                <div className="main-image-container">
-                    {selectedImageType === 'spin' && hasSpinImages ? (
-                        <>
-                            <div className="spin-image-container">
-                                {!allSpinImageLoaded && (
-                                    <div className="loading-overlay">
-                                        <LoadingSpinner />
-                                    </div>
-                                )}
-                                {allSpinImageLoaded &&(
-                                    <ReactImageTurntable
-                                        images={artifact.spinImages}
-                                        initialImageIndex={0}
-                                        movementSensitivity={0.5} 
-                                        onLoad = {handleSpinImageLoaded} 
-                                        autoRotate={{              
-                                            disabled: false,
-                                            interval: 100,         
-                                            direction: 'right'
-                                        }}
-
-                                    />
-                                )}
-
-                                <div className="spin-instructions">
-                                    Drag to rotate • {artifact.spinImages?.length || 0} frames
+        <div className="images-view-container">
+            <div className="main-image-container">
+                {selectedImageType === 'spin' && hasSpinImages ? (
+                    <>
+                        <div className="spin-image-container">
+                            {!allSpinImageLoaded && (
+                                <div className="loading-overlay">
+                                    <LoadingSpinner/>
                                 </div>
+                            )}
+                            {allSpinImageLoaded && (
+                                <ReactImageTurntable
+                                    images={artifact.spinImages}
+                                    initialImageIndex={0}
+                                    movementSensitivity={0.5}
+                                    autoRotate={{
+                                        disabled: false,
+                                        interval: 100,
+                                        direction: 'right'
+                                    }}
+                                />
+                            )}
+                            <div className="spin-instructions">
+                                Drag to rotate • {artifact.spinImages?.length || 0} frames
                             </div>
-                            <ThumbnailSwiper 
-                                artifact={artifact}
-                                hasRegularImages={hasRegularImages}
-                                hasSpinImages={hasSpinImages}
-                                totalMediaCount={totalMediaCount}
-                                selectedImageType={selectedImageType}
-                                selectedImageIndex={selectedImageIndex}
-                                handleThumbnailClick={handleThumbnailClick}
-                                handleSpinImageClick={handleSpinImageClick}
-                            />
-                        </>
+                        </div>
+                        <ThumbnailSwiper
+                            artifact={artifact}
+                            hasRegularImages={hasRegularImages}
+                            hasSpinImages={hasSpinImages}
+                            totalMediaCount={totalMediaCount}
+                            selectedImageType={selectedImageType}
+                            selectedImageIndex={selectedImageIndex}
+                            handleThumbnailClick={handleThumbnailClick}
+                            handleSpinImageClick={handleSpinImageClick}
+                        />
+                    </>
                 ) : selectedImageIndex >= 0 && artifact.mediaThumbnails && artifact.mediaThumbnails[selectedImageIndex] ? (
                     <>
                         <div className="main-image-wrapper">
                             {!imageLoaded && (
                                 <div className="loading-overlay">
-                                    <LoadingSpinner />
+                                    <LoadingSpinner/>
                                 </div>
                             )}
-                            <img 
-                                className="artifact-image" 
-                                src={artifact.mediaThumbnails[selectedImageIndex]} 
-                                alt={artifact.title || 'Artifact'} 
+                            <img
+                                className="artifact-image"
+                                src={artifact.mediaThumbnails[selectedImageIndex]}
+                                alt={artifact.title || 'Artifact'}
                                 onLoad={handleImageLoad}
-                                style={{ display: imageLoaded ? 'block' : 'none' }}
+                                style={{display: imageLoaded ? 'block' : 'none'}}
                             />
                         </div>
 
                         {totalMediaCount > 1 && (
 
-                            <ThumbnailSwiper 
+                            <ThumbnailSwiper
                                 artifact={artifact}
                                 hasRegularImages={hasRegularImages}
                                 hasSpinImages={hasSpinImages}
@@ -164,21 +147,21 @@ export default function ImagesView({artifact}) {
                             <div className="main-image-wrapper">
                                 {!imageLoaded && (
                                     <div className="loading-overlay">
-                                        <LoadingSpinner />
+                                        <LoadingSpinner/>
                                     </div>
                                 )}
-                                <img 
-                                    className="artifact-image" 
-                                    src={thumbnailUrl} 
-                                    alt={artifact.title || 'Artifact'} 
+                                <img
+                                    className="artifact-image"
+                                    src={thumbnailUrl}
+                                    alt={artifact.title || 'Artifact'}
                                     onLoad={handleImageLoad}
-                                    style={{ display: imageLoaded ? 'block' : 'none' }}
+                                    style={{display: imageLoaded ? 'block' : 'none'}}
                                 />
                             </div>
                         ) : (
                             <div className="no-image"><em>No image available.</em></div>
                         )}
-                        <ThumbnailSwiper 
+                        <ThumbnailSwiper
                             artifact={artifact}
                             hasRegularImages={hasRegularImages}
                             hasSpinImages={hasSpinImages}
@@ -190,7 +173,7 @@ export default function ImagesView({artifact}) {
                         />
                     </>
                 )}
-                </div>
-        </div>     
+            </div>
+        </div>
     );
 }

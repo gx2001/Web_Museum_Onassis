@@ -2,7 +2,6 @@ import InformationView from "./InformationView.jsx"
 import ImagesView from "./ImagesView.jsx";
 
 export default function SingleArtefactView({artifact, onClose , language})  {
-
     return (
         <div className="single-artifact-view">
             <div className="artifact-info-modal">

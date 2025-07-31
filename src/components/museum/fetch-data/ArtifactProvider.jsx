@@ -1,9 +1,12 @@
-import { createContext, useContext, useState, useEffect } from 'react';
-import { SERVER_URL, GET_ALL_ARTEFACTS, GET_SVG_MAP , GET_ALL_EXHIBITIONS , GET_SVG_OFFICE_MAP} from '../../../links/links.js';
+import {createContext, useContext, useState, useEffect} from 'react';
+import {
+    SERVER_URL,
+} from '../../../links/links.js';
+import {getAllArtifacts, getAllExchibitions, getLibrary, getOffice} from "../../../api/api.js";
 
 const ArtifactsContext = createContext();
 
-export function ArtifactProvider({ children, language }) { 
+export function ArtifactProvider({children, language}) {
     const [artifactsCollection, setArtifactsCollection] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
     const [svgContent, setSvgContent] = useState(null);
@@ -11,23 +14,22 @@ export function ArtifactProvider({ children, language }) {
     const [exhibitions, setExhibitions] = useState([]);
     const [svgUrl, setSvgUrl] = useState(null);
     const [svgUrl2, setSvgUrl2] = useState(null);
-    const [svgDimensions, setSvgDimensions] = useState({ width: 1467, height: 962 });
-    const [svgDimensions2, setSvgDimensions2] = useState({ width: 1467, height: 962 });
+    const [svgDimensions, setSvgDimensions] = useState({width: 1467, height: 962});
+    const [svgDimensions2, setSvgDimensions2] = useState({width: 1467, height: 962});
     const [mapRooms, setMapRooms] = useState([]);
     const [mapRooms2, setMapRooms2] = useState([]); // For office map (ID = 2)
-
 
     useEffect(() => {
         async function fetchArtifacts() {
             setIsLoading(true);
             try {
                 // Fetch the SVG map data id = 2 
-                const mapRes2 = await fetch(SERVER_URL + GET_SVG_OFFICE_MAP, { credentials: 'omit' });
+                const mapRes2 = await getOffice()
                 const mapData2 = await mapRes2.json();
 
                 const width2 = mapData2?.data?.attributes?.width || 1467;
                 const height2 = mapData2?.data?.attributes?.height || 962;
-                setSvgDimensions2({ width: width2, height: height2 });
+                setSvgDimensions2({width: width2, height: height2});
                 if (mapData2?.data?.attributes?.map_rooms && Array.isArray(mapData2.data.attributes.map_rooms)) {
                     const rooms = mapData2.data.attributes.map_rooms.map(room => ({
                         name: room.name,
@@ -56,18 +58,13 @@ export function ArtifactProvider({ children, language }) {
                         setSvgContent2(null);
                     }
                 }
-                //console.log('Office map data:', mapData2?.data?.attributes);
-                //console.log('Office map width:', width2);
-                //console.log('Office map height:', height2);
-                //console.log('Setting svgDimensions2 to:', { width: width2, height: height2 });
-
-                // Fetch the SVG map data id = 1 
-                const mapRes = await fetch(SERVER_URL + GET_SVG_MAP, { credentials: 'omit' });
+                // Fetch the SVG map data id = 1
+                const mapRes = await getLibrary()
                 const mapData = await mapRes.json();
 
                 const width = mapData?.data?.attributes?.width || 1467;
                 const height = mapData?.data?.attributes?.height || 962;
-                setSvgDimensions({ width, height });
+                setSvgDimensions({width, height});
 
                 if (mapData?.data?.attributes?.map_rooms && Array.isArray(mapData.data.attributes.map_rooms)) {
                     const rooms = mapData.data.attributes.map_rooms.map(room => ({
@@ -99,10 +96,9 @@ export function ArtifactProvider({ children, language }) {
                 }
 
                 //Fetch exhibitions data
-                const exhibitionsResponse = await fetch(SERVER_URL + GET_ALL_EXHIBITIONS);
+                const exhibitionsResponse = await getAllExchibitions();
                 if (!exhibitionsResponse.ok) {
                     console.error('Failed to fetch exhibitions');
-                    setExhibitions([]);
                 } else {
                     const exhibitionsData = await exhibitionsResponse.json();
                     setExhibitions(exhibitionsData.data || []);
@@ -110,7 +106,7 @@ export function ArtifactProvider({ children, language }) {
 
 
                 //Fetch all artifacts
-                const response = await fetch(SERVER_URL + GET_ALL_ARTEFACTS);
+                const response = await getAllArtifacts();
                 if (!response.ok) throw new Error('Network response was not ok');
                 const artifactsData = await response.json();
 
@@ -149,7 +145,7 @@ export function ArtifactProvider({ children, language }) {
                                                 }
                                                 return null;
                                             }).filter(url => url !== null);
-                                            
+
                                             spinImages = [...spinImages, ...imageUrls];
                                         }
                                     }
@@ -174,9 +170,9 @@ export function ArtifactProvider({ children, language }) {
                                     y: parseFloat(artifact.attributes.point.y),
                                     order: artifact.attributes.point.order
                                 } : null,
-                                tags: artifact.attributes.tags,
+                                tags: artifact.attributes.tags.data,
                                 mediaThumbnails: Array.isArray(artifact.attributes.medias?.data)
-                                    ? artifact.attributes.medias.data.map(media => {     
+                                    ? artifact.attributes.medias.data.map(media => {
                                         const mediaThumbnail = media.attributes?.thumbnail?.data?.attributes;
                                         if (mediaThumbnail) {
                                             const mediaUrl = mediaThumbnail.url;
@@ -186,28 +182,16 @@ export function ArtifactProvider({ children, language }) {
                                     }).filter(Boolean)
                                     : []
                             };
-                                
                         });
                     setArtifactsCollection(processedArtifacts);
-                } else {
-                    setArtifactsCollection([]);
                 }
             } catch (error) {
                 console.error('Error fetching data:', error);
-                console.error('Error fetching artifacts:', error);  
-                console.error('Error fetching Exhibitions:', error);  
-
-                setArtifactsCollection([]);
-                setSvgContent(null);
-                setSvgUrl(null);
-                setSvgContent2(null);
-                setMapRooms([]);
-                setMapRooms2([]);
             }
             setIsLoading(false);
         }
         fetchArtifacts();
-    }, [language]); 
+    }, [language]);
 
     return (
         <ArtifactsContext.Provider value={{
@@ -218,7 +202,7 @@ export function ArtifactProvider({ children, language }) {
             svgUrl,
             svgDimensions,
             mapRooms,
-            svgContent2, 
+            svgContent2,
             svgUrl2,
             svgDimensions2,
             mapRooms2,
@@ -230,18 +214,16 @@ export function ArtifactProvider({ children, language }) {
 
 export function useArtifacts() {
     const context = useContext(ArtifactsContext);
-    
     // Function to get artifacts that belong to a specific exhibition (by exhibition ID)
     const getArtifactsFromExhibition = (exhibitionId) => {
         console.log('Looking for artifacts in exhibition ID:', exhibitionId);
 
         if (!context.exhibitions || !context.artifactsCollection) {
-            //console.log('No exhibitions or artifacts data available');
             return [];
         }
 
         // Find the specific exhibition by ID
-        const exhibition = context.exhibitions.find(exhibition => 
+        const exhibition = context.exhibitions.find(exhibition =>
             exhibition.id === parseInt(exhibitionId)
         );
 
@@ -250,25 +232,13 @@ export function useArtifacts() {
             return [];
         }
 
-        //console.log('Exhibition found:', exhibition.attributes?.title);
-        //console.log('Exhibition has artifacts:', exhibition.attributes?.artefacts?.data?.length || 0);
-
         // Get all artifact IDs from this exhibition
         const exhibitionArtifactIds = exhibition.attributes?.artefacts?.data?.map(artifact => artifact.id) || [];
-        //console.log('Exhibition artifact IDs:', exhibitionArtifactIds);
 
         // Return the full artifact objects that match these IDs
         const matchingArtifacts = context.artifactsCollection.filter(artifact =>
             exhibitionArtifactIds.includes(parseInt(artifact.id))
         );
-
-        console.log(' Found matching artifacts:', matchingArtifacts.length);
-        console.log(' Artifacts for map:', matchingArtifacts.map(a => ({ 
-            id: a.id, 
-            title: a.title, 
-            point: a.point,
-            mapId: a.mapId 
-        })));
 
         return matchingArtifacts;
     };

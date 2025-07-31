@@ -1,9 +1,9 @@
 import '../../../styles/components.css'
 import '../styles/library-map-view.css'
-import { useState } from 'react';
+import {useState} from 'react';
 import MapSvg from '../LibraryMapSvg.jsx';
-import { useOutletContext } from "react-router-dom";
-import { useArtifacts } from '../../fetch-data/ArtifactProvider.jsx';
+import {useOutletContext} from "react-router-dom";
+import {useArtifacts} from '../../fetch-data/ArtifactProvider.jsx';
 import SingleArtefactView from '../../views/SingleArtefactView.jsx';
 import FilterSvg from '../filters/FilterSvg.jsx';
 import Exhibitions from '../filters/Exhibitions.jsx';
@@ -11,31 +11,28 @@ import LoadingSpinner from '../../../loading-spinner/LoadingSpinner.jsx';
 
 export default function LibraryArea() {
     const [selectedArtifact, setSelectedArtifact] = useState(null);
-    const [selectedTag , setSelectedTag] = useState(null);
-    const [selectedExhibition, setSelectedExhibition] = useState(null); 
+    const [selectedTag, setSelectedTag] = useState(null);
+    const [selectedExhibition, setSelectedExhibition] = useState(null);
     const [showTagFilters, setShowTagFilters] = useState(false);
     const [showExhibitionFilters, setShowExhibitionFilters] = useState(false);
-    const { language } = useOutletContext();
-    const { 
-        svgContent, 
-        svgUrl, 
-        svgDimensions, 
-        mapRooms, 
-        artifactsCollection, 
+    const {language} = useOutletContext();
+    const {
+        svgContent,
+        svgUrl,
+        svgDimensions,
+        mapRooms,
+        artifactsCollection,
         isLoading,
         exhibitions,
         getArtifactsFromExhibition,
-        
     } = useArtifacts();
 
-
-
     // Filter artifacts for this specific map (map ID = 1)
-    const artifacts = artifactsCollection.filter(artifact => 
+    const artifacts = artifactsCollection.filter(artifact =>
         artifact.mapId === 1
     );
     let filteredArtifacts = artifacts;
-    
+
     // Apply tag filter
     if (selectedTag) {
         filteredArtifacts = filteredArtifacts.filter(a => a.tagsTitle === selectedTag);
@@ -47,7 +44,7 @@ export default function LibraryArea() {
         const exhibitionArtifacts = getArtifactsFromExhibition(selectedExhibition);
         const exhibitionArtifactIds = exhibitionArtifacts.map(a => parseInt(a.id));
         //console.log(' Exhibition artifact IDs to show:', exhibitionArtifactIds);
-        
+
         filteredArtifacts = filteredArtifacts.filter(a => {
             const isInExhibition = exhibitionArtifactIds.includes(parseInt(a.id));
             return isInExhibition;
@@ -85,7 +82,6 @@ export default function LibraryArea() {
         });
 
         if (clickedArtifact) {
-
             setSelectedArtifact(clickedArtifact);
         }
     }
@@ -96,29 +92,29 @@ export default function LibraryArea() {
 
     return (
         <>
-            {isLoading && 
-                <div style={{ height: '100vh', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-                    <LoadingSpinner />
+            {isLoading &&
+                <div style={{height: '100vh', display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
+                    <LoadingSpinner/>
                 </div>
-            
+
             }
             {!isLoading && !svgContent && !svgUrl && <p className="no-svg-message">No SVG map available.</p>}
 
             {!isLoading && (svgContent || svgUrl) &&
-                <div >
+                <div>
                     <MapSvg
                         svgDimensions={svgDimensions}
                         handleSvgClick={handleSvgClick}
                         svgContent={svgContent}
                         svgUrl={svgUrl}
                         mapRooms={mapRooms}
-                        artifacts={filteredArtifacts} 
+                        artifacts={filteredArtifacts}
                         language={language}
                         uniqueTagTitles={uniqueTagTitles}
                     />
                 </div>
             }
-            <FilterSvg    
+            <FilterSvg
                 uniqueTagTitles={uniqueTagTitles}
                 setSelectedTag={setSelectedTag}
                 selectedTag={selectedTag}
@@ -126,27 +122,25 @@ export default function LibraryArea() {
                 setShowFilters={setShowTagFilters}
                 onToggle={() => {
                     setShowTagFilters(!showTagFilters);
-                    if (!showTagFilters) setShowExhibitionFilters(false); 
+                    if (!showTagFilters) setShowExhibitionFilters(false);
                 }}
-                isVisible={!showExhibitionFilters} 
+                isVisible={!showExhibitionFilters}
                 language={language}
             />
 
             <Exhibitions
                 exhibitions={exhibitions}
                 language={language}
-                selectedExhibition={selectedExhibition} 
+                selectedExhibition={selectedExhibition}
                 setSelectedExhibition={setSelectedExhibition}
                 showFilters={showExhibitionFilters}
                 setShowFilters={setShowExhibitionFilters}
                 onToggle={() => {
                     setShowExhibitionFilters(!showExhibitionFilters);
-                    if (!showExhibitionFilters) setShowTagFilters(false); 
+                    if (!showExhibitionFilters) setShowTagFilters(false);
                 }}
-                isVisible={!showTagFilters} 
+                isVisible={!showTagFilters}
             />
-
-
 
             {selectedArtifact && (
                 <SingleArtefactView

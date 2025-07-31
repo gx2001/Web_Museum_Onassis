@@ -3,7 +3,7 @@ import React from 'react';
 import ChatBot from "react-chatbotify";
 import LlmConnector, {LlmConnectorBlock, OllamaProvider} from "@rcb-plugins/llm-connector";
 // @ts-ignore
-// import robotAvatar from "../../../public/robot.svg"
+import logo from '../../assets/assets/images/logo.png'
 
 function OnasisChatbot() {
     const settings = {
@@ -14,16 +14,16 @@ function OnasisChatbot() {
         notification: {
             disabled: true,
         },
-        // chatButton: {
-        //     icon: robotAvatar,
-        // },
+        chatButton: {
+            icon: logo,
+        },
         tooltip: {
-            text: "Hi traveller!"
+            text: "Hi visitor!",
         },
         header: {
-            title: 'Antikytherus',
+            title: 'OnassisBot',
             showAvatar: true,
-            // avatar: robotAvatar,
+            avatar: logo,
         }
 
     }
@@ -39,16 +39,14 @@ function OnasisChatbot() {
                 provider: new OllamaProvider({
                     baseUrl: 'http://localhost:11434/api/chat',
                     mode: 'proxy',
-                    model: 'robot',
+                    model: 'gemma3',
                 }),
             },
         } as LlmConnectorBlock
     }
 
     return (
-        <ChatBot flow={flow} plugins={[LlmConnector()]} themes={theme} settings={settings}>
-
-        </ChatBot>
+        <ChatBot flow={flow} plugins={[LlmConnector()]} themes={theme} settings={settings}/>
     );
 }
 
