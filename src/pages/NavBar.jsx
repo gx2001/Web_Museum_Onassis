@@ -1,35 +1,33 @@
 import {NavLink} from "react-router-dom";
 import './MainNavigation.css';
-import library_floor from '../assets/assets/svg_icons/floor_icon.svg';
-import artefacts_icon from '../assets/assets/svg_icons/list_icon.svg';
-import lang_icon from '../assets/assets/svg_icons/lang_icon.svg';
-import info_icon from '../assets/assets/svg_icons/info_icon.svg';
+import library_floor from '../assets/svg_icons/list_icon.svg';
+import artefacts_icon from '../assets/svg_icons/list_icon.svg';
+import lang_icon from '../assets/svg_icons/lang_icon.svg';
+import info_icon from '../assets/svg_icons/info_icon.svg';
 
-export default function MainNavigation({language, toggleLanguage}) {
+export default function NavBar({language, toggleLanguage}) {
     return (
         <nav className="bottom-navbar">
             <ul>
                 <li>
                     <NavLink to="/" className="logo">Museum</NavLink>
                 </li>
-
-
                 <li>
                     <NavLink
-                        to="/library_floor"
+                        to="/floors/1"
                         className={({isActive}) => isActive ? "active" : ""}
                     >
                         <img src={library_floor} className="nav-icon" alt="Library Floor"/>
-                        LIBRARY FLOOR
+                        LIBRARY
                     </NavLink>
                 </li>
                 <li>
                     <NavLink
-                        to="/office_floor"
+                        to="/floors/2"
                         className={({isActive}) => isActive ? "active" : ""}
                     >
                         <img src={library_floor} className="nav-icon" alt="Office Floor"/>
-                        OFFICE FLOOR
+                        OFFICE
                     </NavLink>
                 </li>
                 <li>
@@ -77,7 +75,6 @@ export default function MainNavigation({language, toggleLanguage}) {
                         INFORMATION
                     </NavLink>
                 </li>
-
             </ul>
         </nav>
     )

@@ -1,7 +1,7 @@
 import { useOutletContext } from 'react-router-dom';
 import ArtefactCollection from '../museum/artefact-collection/ArtefactCollection.jsx';
 import Exhibitions from '../museum/navigation-map/filters/Exhibitions.jsx';
-import { useArtifacts } from '../museum/fetch-data/ArtifactProvider.jsx';
+import { useArtifacts } from '../museum/provider/ArtifactProvider.jsx';
 import { useState } from 'react';
 
 export default function Artifacts() {

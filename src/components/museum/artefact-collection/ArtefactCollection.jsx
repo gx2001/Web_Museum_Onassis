@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useArtifacts } from '../fetch-data/ArtifactProvider';
+import { useArtifacts } from '../provider/ArtifactProvider';
 import SingleArtefactView from '../views/SingleArtefactView';
 import './artefacts-card.css'
 

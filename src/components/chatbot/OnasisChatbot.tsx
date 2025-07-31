@@ -3,7 +3,7 @@ import React from 'react';
 import ChatBot from "react-chatbotify";
 import LlmConnector, {LlmConnectorBlock, OllamaProvider} from "@rcb-plugins/llm-connector";
 // @ts-ignore
-import logo from '../../assets/assets/images/logo.png'
+import logo from '../../assets/images/logo.png'
 
 function OnasisChatbot() {
     const settings = {

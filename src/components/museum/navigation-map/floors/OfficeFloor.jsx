@@ -1,4 +1,4 @@
-import { useArtifacts } from '../../fetch-data/ArtifactProvider.jsx';
+import { useArtifacts } from '../../provider/ArtifactProvider.jsx';
 import SingleArtefactView from '../../views/SingleArtefactView.jsx';
 import { useOutletContext } from 'react-router-dom';
 import { useState } from 'react';
@@ -11,7 +11,7 @@ import LoadingSpinner from '../../../loading-spinner/LoadingSpinner.jsx';
 
 //import '../styles/map-view.css';
 
-export default function OfficeArea() {
+export default function OfficeFloor() {
     const [selectedArtifact, setSelectedArtifact] = useState(null);
     const [selectedTag, setSelectedTag] = useState(null);
     const [selectedExhibition, setSelectedExhibition] = useState(null);

@@ -1,4 +1,4 @@
-import HomePageImage from '../../../assets/assets/images/initial_background.png';
+import HomePageImage from '../../../assets/images/initial_background.png';
 
 
 export default function AboutView({ language }) {

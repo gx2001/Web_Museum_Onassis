@@ -32,11 +32,9 @@ export default function MapSvg({
             onClick={handleSvgClick}
             viewBox={`0 0 ${svgDimensions.width} ${svgDimensions.height}`}
         >
-            {svgContent ? (
-                <g dangerouslySetInnerHTML={{__html: svgContent}}/>
-            ) : svgUrl ? (
+            {svgContent &&
                 <image href={svgUrl} width={svgDimensions.width} height={svgDimensions.height}/>
-            ) : null}
+            }
 
             {Array.isArray(mapRooms) && mapRooms.map((room, index) => (
                 room && room.point && room.point.x && room.point.y ? (
