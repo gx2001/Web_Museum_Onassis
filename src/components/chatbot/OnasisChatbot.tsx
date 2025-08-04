@@ -25,7 +25,6 @@ function OnasisChatbot() {
             showAvatar: true,
             avatar: logo,
         }
-
     }
     const theme = {id: "minimal_midnight"}
     const flow = {

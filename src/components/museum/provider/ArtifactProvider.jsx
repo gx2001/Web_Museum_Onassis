@@ -18,6 +18,7 @@ export function ArtifactProvider({children, language}) {
             ]);
             setIsLoading(false);
         }
+
         fetchAll()
     }, [language]);
 

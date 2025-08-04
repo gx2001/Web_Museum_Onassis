@@ -5,9 +5,19 @@ export async function getMediaByUrl(url) {
     return await fetch(BASE_URL + url)
 }
 
+export function getMediaPath(url) {
+    return BASE_URL + url
+}
+
 export async function getAllArtifacts() {
     return await fetch(API_URL +
-        '/artefacts?populate=*'
+        '/artefacts?' +
+        'populate[point][populate]=*&' +
+        'populate[tags][populate]=*&' +
+        'populate[medias][populate]=*&' +
+        'populate[thumbnail][populate]=*&' +
+        'populate[title][populate]=*&' +
+        'populate[description][populate]=*&'
     ).then(res => res.json().then(json => json.data))
 }
 
@@ -22,16 +32,3 @@ export async function getAllMaps() {
         '/maps?populate=*'
     ).then(res => res.json().then(json => json.data))
 }
-
-export async function getLibrary() {
-    return await fetch(API_URL +
-        '/maps/1?populate=*'
-    ).then(res => res.json().then(json => json.data))
-}
-
-export async function getOffice() {
-    return await fetch(API_URL +
-        '/maps/2?populate=*'
-    ).then(res => res.json().then(json => json.data))
-}
-
