@@ -32,3 +32,9 @@ export async function getAllMaps() {
         '/maps?populate=*'
     ).then(res => res.json().then(json => json.data))
 }
+
+export async function getAllTags() {
+    return await fetch(API_URL +
+        '/tags?populate=*'
+    ).then(res => res.json().then(json => json.data))
+}

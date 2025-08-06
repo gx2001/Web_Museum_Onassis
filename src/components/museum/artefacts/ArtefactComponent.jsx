@@ -1,8 +1,8 @@
 import React from 'react';
 import {useParams} from "react-router-dom";
 import {useArtifacts} from "../provider/ArtifactProvider.jsx";
-import {getMediaPath} from "../../../api/api.js";
 import TagComponent from "../tags/TagComponent.jsx";
+import ArtefactMediaComponent from "./ArtefactMediaComponent.jsx";
 
 function ArtefactComponent() {
     const {id} = useParams()
@@ -10,25 +10,25 @@ function ArtefactComponent() {
     const artefact = context.artefacts.find(artefact => artefact.id === Number(id))
 
     return (
-        <div className={'flex p-5 pb-20 m-5'}>
-            <div className="flex flex-col flex-1 w-1/2 gap-8">
+        <div className="flex flex-col m-5 p-5 pb-30">
+            <div>
                 <h1 className="text-3xl font-bold mb-4 text-gray-800">{artefact.attributes.title.gr}</h1>
-                <div
-                    className="text-gray-600 text-lg break-words"
-                    dangerouslySetInnerHTML={{__html: artefact.attributes.description.gr}}
-                />
-                <div>
-                    {artefact.attributes.tags.data.map((tag) => (
-                        <TagComponent tag={tag}/>
-                    ))}
-                </div>
             </div>
-            <div className="w-1/2 flex justify-center items-center">
-                <img
-                    className="object-cover rounded-lg border border-gray-200"
-                    src={getMediaPath(artefact.attributes.thumbnail.data.attributes.url)}
-                    alt={artefact.attributes.title.gr}
-                />
+            <div className="flex flex-row">
+                <div className="w-1/2">
+                    <div
+                        className="text-gray-600 text-lg break-words"
+                        dangerouslySetInnerHTML={{__html: artefact.attributes.description.gr}}
+                    />
+                    <div className={'mt-10'}>
+                        {artefact.attributes.tags.data.map((tag) => (
+                            <TagComponent tag={tag}/>
+                        ))}
+                    </div>
+                </div>
+                <div className="w-1/2 flex justify-center m-5 p-5">
+                    <ArtefactMediaComponent artefact={artefact}/>
+                </div>
             </div>
         </div>
     )
