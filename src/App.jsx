@@ -21,9 +21,9 @@ export default function App() {
                     <Route path="/artefacts/:id" element={<ArtefactComponent/>}/>
                     <Route path="/floors/:id" element={<FloorComponent/>}/>
                 </Routes>
-                <OnasisChatbot/>
                 <NavBar/>
             </ArtifactProvider>
+            <OnasisChatbot/>
         </BrowserRouter>
     )
 }

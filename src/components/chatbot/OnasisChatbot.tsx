@@ -38,7 +38,7 @@ function OnasisChatbot() {
                 provider: new OllamaProvider({
                     baseUrl: 'http://localhost:11434/api/chat',
                     mode: 'proxy',
-                    model: 'gemma3',
+                    model: 'onassisbot',
                 }),
             },
         } as LlmConnectorBlock

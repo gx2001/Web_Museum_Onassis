@@ -10,7 +10,7 @@ export function ArtifactProvider({children}) {
     const [isLoading, setIsLoading] = useState(true)
     const [availableFilters, setAvailableFilters] = useState()
     const [appliedFilters, setAppliedFilters] = useState();
-
+    const [language, setLanguage] = useState('en')
 
     useEffect(() => {
         async function fetchAll() {
@@ -38,6 +38,7 @@ export function ArtifactProvider({children}) {
     return !isLoading && (
         <ArtifactsContext.Provider value={{
             isLoading,
+            language, setLanguage,
             artefacts,
             maps,
             exhibitions,

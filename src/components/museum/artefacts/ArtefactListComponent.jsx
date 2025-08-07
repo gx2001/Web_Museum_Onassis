@@ -5,56 +5,54 @@ import {Link} from "react-router-dom";
 import TagComponent from "../tags/TagComponent.jsx";
 
 function ArtefactListComponent() {
-    const context = useArtifacts();
-    const artefacts = context.filteredArtefacts()
+    const {appliedFilters, availableFilters, filteredArtefacts, setAppliedFilters, language} = useArtifacts();
+    const artefacts = filteredArtefacts()
 
+    const {tags} = availableFilters;
     return (
         <div>
-            <ul>
-                {context.availableFilters.tags.map(tag => {
-                    const isChecked = context.appliedFilters?.tags?.includes(tag.id);
+            <ul className={'flex justify-center m-5 p-5 '}>
+                {tags.map(tag => {
+                    const isChecked = appliedFilters?.tags?.includes(tag.id);
+                    const handleChange = () => {
+                        const prevTags = appliedFilters?.tags || [];
+                        const newTags = isChecked
+                            ? prevTags.filter(id => id !== tag.id)
+                            : [...prevTags, tag.id];
+                        setAppliedFilters({
+                            ...(appliedFilters),
+                            tags: newTags
+                        });
+                    };
                     return (
-                        <li key={'tag-filter-' + tag.id}>
-                            <label className="flex items-center cursor-pointer">
+                        <li key={`tag-filter-${tag.id}`} className="flex justify-center">
+                            <label className="flex items-center cursor-pointer justify-center w-full">
                                 <TagComponent tag={tag}/>
                                 <input
                                     type="checkbox"
                                     checked={isChecked}
-                                    onChange={() => {
-                                        const prevTags = context.appliedFilters?.tags || [];
-                                        let newTags;
-                                        if (isChecked) {
-                                            newTags = prevTags.filter(id => id !== tag.id);
-                                        } else {
-                                            newTags = [...prevTags, tag.id];
-                                        }
-                                        context.setAppliedFilters({
-                                            ...context.appliedFilters,
-                                            tags: newTags
-                                        });
-                                    }}
-                                    className="mr-2"
+                                    onChange={handleChange}
+                                    className="mr-2 accent-blue-600 w-5 h-5 rounded-full border-gray-300 focus:ring-2 focus:ring-blue-400 transition"
                                 />
                             </label>
                         </li>
                     );
                 })}
             </ul>
-            <ul className="flex flex-wrap list-none p-0 m-0">
+            <ul className="flex flex-wrap">
                 {artefacts?.map((artefact) => (
                     <Link to={`/artefacts/${artefact.id}`}
                           key={artefact.id}
-                          className="flex flex-col items-center justify-center bg-white border border-gray-200 rounded-lg m-2 p-4 w-[23%] max-w-[23%] flex-1
+                          className="flex flex-col items-center justify-center rounded-lg m-2 p-4 flex-1
                           hover:scale-125 duration-500 ease-in-out shadow-2xl"
-                          style={{flexBasis: '23%'}}>
+                          style={{flexBasis: '14%'}}>
                         <li>
                             <img
                                 src={getMediaPath(artefact.attributes.thumbnail.data.attributes.url)}
                                 alt=""
-                                className="w-full rounded object-cover"
-                            />
-                            <p className={'text-center mt-2 text-xl'}>
-                                {artefact.attributes.title.gr}
+                                className="w-full h-32 rounded object-cover object-center aspect-square"/>
+                            <p className={'text-center mt-2 text-l'}>
+                                {artefact.attributes.title[language]}
                             </p>
                         </li>
                     </Link>
