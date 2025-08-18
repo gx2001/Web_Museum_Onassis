@@ -8,9 +8,9 @@ function PointComponent({artefact}) {
     console.log(artefact?.mediaFiles);
 
     return (
-        <Link to={`/artefacts/${artefact?.id}`}
-              onMouseEnter={() => setShowPreview(true)}
-              onMouseLeave={() => setShowPreview(false)}
+        <svg
+            onClick={() => setShowPreview(true)}
+            className={'cursor-pointer'}
         >
             <svg
                 key={`artefact-${artefact.id}`}
@@ -37,11 +37,17 @@ function PointComponent({artefact}) {
                         width={'200'}
                         height={'600'}
                     >
-                        <ArtefactPreviewComponent artefact={artefact}/>
+                        <Link to={`/artefacts/${artefact?.id}`}
+                              onMouseEnter={() => setShowPreview(true)}
+                              onMouseLeave={() => setShowPreview(false)}
+                        >
+                            <ArtefactPreviewComponent artefact={artefact}/>
+                        </Link>
+
                     </foreignObject>
                 </g>
             )}
-        </Link>
+        </svg>
     );
 }
 

@@ -44,16 +44,23 @@ function ArtefactListComponent() {
                     <Link to={`/artefacts/${artefact.id}`}
                           key={artefact.id}
                           className="flex flex-col items-center justify-center rounded-lg m-2 p-4 flex-1
-                          hover:scale-125 duration-500 ease-in-out shadow-2xl"
-                          style={{flexBasis: '14%'}}>
+                         hover:scale-125 hover:bg-opacity-100 hover:text-orange-400 transition-all duration-500 ease-in-out drop-shadow-2xl"
+                          style={{
+                              flexBasis: '14%',
+                              backgroundImage: 'url("https://www.transparenttextures.com/patterns/bedge-grunge.png")',
+                              backgroundRepeat: 'repeat',
+                              backgroundSize: 'cover',
+                          }}>
                         <li>
                             <img
                                 src={getMediaPath(artefact.attributes.thumbnail.data.attributes.url)}
                                 alt=""
-                                className="w-full h-32 rounded object-cover object-center aspect-square"/>
-                            <p className={'text-center mt-2 text-l'}>
+                                className="w-full h-2/3 rounded object-cover object-center aspect-square"
+                            />
+                            <div className="h-1/3 content-center text-center mt-2 text-l">
+                                <hr/>
                                 {artefact.attributes.title[language]}
-                            </p>
+                            </div>
                         </li>
                     </Link>
                 ))}
