@@ -14,14 +14,15 @@ function ArtefactComponent() {
         </h1>
         <div className="flex flex-1 min-h-0 pt-0">
             <div className="w-1/2 pr-5">
-                <div className="h-7/8 overflow-y-auto text-gray-600 text-lg break-words p-5 border rounded">
+                <div
+                    className="h-7/8 overflow-y-auto text-gray-600 text-lg break-words p-5 border rounded bg-stone-100">
                     <div dangerouslySetInnerHTML={{__html: artefact.attributes.description[language]}}/>
                 </div>
             </div>
             <div className="w-1/2">
                 <ArtefactMediaComponent artefact={artefact}/>
             </div>
-        </div>
+        </div>s
     </div>)
 }
 

@@ -10,13 +10,13 @@ function ArtefactListComponent() {
 
     const {tags} = availableFilters;
     return (
-        <div className={'pb-36'}>
-            <ul className={'flex justify-center m-5 p-5'}>
+        <div>
+            <ul className={'flex justify-center m-5 p-5 flex-wrap gap-3'}>
                 {tags.map(tag => {
-                    const isChecked = appliedFilters?.tags?.includes(tag.id);
-                    const handleChange = () => {
+                    const isActive = appliedFilters?.tags?.includes(tag.id);
+                    const handleClick = () => {
                         const prevTags = appliedFilters?.tags || [];
-                        const newTags = isChecked
+                        const newTags = isActive
                             ? prevTags.filter(id => id !== tag.id)
                             : [...prevTags, tag.id];
                         setAppliedFilters({
@@ -25,16 +25,13 @@ function ArtefactListComponent() {
                         });
                     };
                     return (
-                        <li key={`tag-filter-${tag.id}`} className="flex justify-center">
-                            <label className="flex items-center cursor-pointer justify-center w-full">
-                                <TagComponent tag={tag}/>
-                                <input
-                                    type="checkbox"
-                                    checked={isChecked}
-                                    onChange={handleChange}
-                                    className="mr-2 accent-blue-600 w-5 h-5 rounded-full border-gray-300 focus:ring-2 focus:ring-blue-400 transition"
-                                />
-                            </label>
+                        <li key={`tag-filter-${tag.id}`}>
+                            <button
+                                onClick={handleClick}
+                                className={` rounded-full transition-all duration-300 transform`}
+                            >
+                                <TagComponent tag={tag} active={isActive}/>
+                            </button>
                         </li>
                     );
                 })}
@@ -44,7 +41,7 @@ function ArtefactListComponent() {
                     <Link to={`/artefacts/${artefact.id}`}
                           key={artefact.id}
                           className="flex flex-col items-center justify-center rounded-lg m-4
-                         hover:scale-125 hover:bg-opacity-1 hover:text-orange-400 transition-all duration-500 ease-in-out drop-shadow-2xl"
+                                                     hover:scale-120 hover:bg-opacity-1 hover:text-orange-400 transition-all duration-500 ease-in-out drop-shadow-2xl"
                           style={{
                               flexBasis: '14%',
                               backgroundImage: 'url("https://www.transparenttextures.com/patterns/bedge-grunge.png")',

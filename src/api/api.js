@@ -20,60 +20,6 @@ export async function getAllArtifacts() {
         'populate[description][populate]=*&'
     )
         .then(res => res.json().then(json => json.data))
-        // .then(async data => {
-        //     // Fetch each thumbnail and add it as a field
-        //     const withThumbnails = await Promise.all(
-        //         data.map(async item => {
-        //             // Fetch thumbnail blob
-        //             let thumbnailFile = undefined;
-        //             if (item?.attributes?.thumbnail?.data?.attributes?.url) {
-        //                 const thumbUrl = item.attributes.thumbnail.data.attributes.url;
-        //                 const thumbRes = await fetch(BASE_URL + thumbUrl);
-        //                 thumbnailFile = await thumbRes.blob();
-        //             }
-        //             // Fetch blobs for each media file
-        //             const medias = item?.attributes?.medias?.data || [];
-        //             const mediasWithBlobs = await Promise.all(medias.map(async media => {
-        //                 const files = media?.attributes?.files?.data || [];
-        //                 const filesWithBlobs = await Promise.all(files.map(async file => {
-        //                     if (file?.attributes?.url) {
-        //                         const fileUrl = file.attributes.url;
-        //                         const fileRes = await fetch(BASE_URL + fileUrl);
-        //                         const fileBlob = await fileRes.blob();
-        //                         return {
-        //                             ...file,
-        //                             blob: fileBlob
-        //                         };
-        //                     }
-        //                     return file;
-        //                 }));
-        //                 return {
-        //                     ...media,
-        //                     attributes: {
-        //                         ...media.attributes,
-        //                         files: {
-        //                             ...media.attributes.files,
-        //                             data: filesWithBlobs
-        //                         }
-        //                     }
-        //                 };
-        //             }));
-        //             return {
-        //                 ...item,
-        //                 thumbnailFile,
-        //                 attributes: {
-        //                     ...item.attributes,
-        //                     medias: {
-        //                         ...item.attributes.medias,
-        //                         data: mediasWithBlobs
-        //                     }
-        //                 }
-        //             };
-        //         })
-        //     );
-        //     return withThumbnails;
-        // })
-
 }
 
 export async function getAllExchibitions() {

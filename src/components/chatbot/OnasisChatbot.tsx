@@ -9,7 +9,7 @@ function OnasisChatbot() {
     const settings = {
         general: {},
         voice: {
-            disabled: true,
+            disabled: false,
         },
         notification: {
             disabled: true,
