@@ -5,7 +5,7 @@ import {useArtifacts} from "../provider/ArtifactProvider.jsx";
 function ArtefactPreviewComponent({artefact}) {
     const {language} = useArtifacts()
     return (
-        <div className="rounded shadow-2xl flex flex-col items-center text-2xl text-center bg-gray-200">
+        <div className="rounded shadow-2xl flex flex-col items-center text-2xl text-center bg-gray-200 z-1000">
             <img
                 src={getMediaPath(artefact.attributes.thumbnail.data.attributes.url)}
                 alt=""

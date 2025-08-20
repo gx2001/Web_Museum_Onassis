@@ -8,6 +8,7 @@ import ArtefactListComponent from "./components/museum/artefacts/ArtefactListCom
 import AboutPage from "./components/museum/views/AboutPage.jsx";
 import HomePage from "./components/museum/views/HomePage.jsx";
 import InactivityHandler from "./handlers/InactivityHandler.js";
+import BubbleButtonNavBar from "./components/navbar/BubbleButtonNavBar.jsx";
 
 export default function App() {
     return (
@@ -21,9 +22,8 @@ export default function App() {
                     <Route path="/artefacts/:id" element={<ArtefactComponent/>}/>
                     <Route path="/floors/:id" element={<FloorComponent/>}/>
                 </Routes>
-                <NavBar/>
             </ArtifactProvider>
-            <OnasisChatbot/>
+            <BubbleButtonNavBar/>
         </BrowserRouter>
     )
 }

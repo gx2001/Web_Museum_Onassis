@@ -32,7 +32,8 @@ function FloorComponent() {
             <svg
                 viewBox={`0 0 ${map.attributes.width} ${map.attributes.height}`}
                 width="100%"
-                style={{display: 'block', maxWidth: '100vw', maxHeight: '90vh'}}
+                style={{display: 'block', maxWidth: '100vw', maxHeight: '100vh'}}
+                className={'floor'}
             >
                 {floorTopDownImage && (
                     <g dangerouslySetInnerHTML={{__html: floorTopDownImage}}/>

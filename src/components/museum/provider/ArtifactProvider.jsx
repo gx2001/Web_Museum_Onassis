@@ -22,7 +22,6 @@ export function ArtifactProvider({children}) {
             ]);
             setIsLoading(false);
         }
-
         fetchAll()
     }, []);
 

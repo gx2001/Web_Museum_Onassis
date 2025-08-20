@@ -10,8 +10,8 @@ function ArtefactListComponent() {
 
     const {tags} = availableFilters;
     return (
-        <div>
-            <ul className={'flex justify-center m-5 p-5 '}>
+        <div className={'pb-36'}>
+            <ul className={'flex justify-center m-5 p-5'}>
                 {tags.map(tag => {
                     const isChecked = appliedFilters?.tags?.includes(tag.id);
                     const handleChange = () => {
@@ -39,12 +39,12 @@ function ArtefactListComponent() {
                     );
                 })}
             </ul>
-            <ul className="flex flex-wrap">
+            <ul className="flex flex-wrap justify-center">
                 {artefacts?.map((artefact) => (
                     <Link to={`/artefacts/${artefact.id}`}
                           key={artefact.id}
-                          className="flex flex-col items-center justify-center rounded-lg m-2 p-4 flex-1
-                         hover:scale-125 hover:bg-opacity-100 hover:text-orange-400 transition-all duration-500 ease-in-out drop-shadow-2xl"
+                          className="flex flex-col items-center justify-center rounded-lg m-4
+                         hover:scale-125 hover:bg-opacity-1 hover:text-orange-400 transition-all duration-500 ease-in-out drop-shadow-2xl"
                           style={{
                               flexBasis: '14%',
                               backgroundImage: 'url("https://www.transparenttextures.com/patterns/bedge-grunge.png")',

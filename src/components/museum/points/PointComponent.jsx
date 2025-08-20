@@ -3,13 +3,17 @@ import {Link} from "react-router-dom";
 import ArtefactPreviewComponent from "../artefacts/ArtefactPreviewComponent.jsx";
 import {getMediaPath} from "../../../api/api.js";
 
+import {createPortal} from "react-dom";
+
 function PointComponent({artefact}) {
     const [showPreview, setShowPreview] = useState(false);
     console.log(artefact?.mediaFiles);
+    const top = document.getElementsByClassName('floor')[0]
 
     return (
         <svg
             onClick={() => setShowPreview(true)}
+            onMouseLeave={() => setShowPreview(false)}
             className={'cursor-pointer'}
         >
             <svg
@@ -29,23 +33,20 @@ function PointComponent({artefact}) {
                     />
                 </foreignObject>
             </svg>
-            {showPreview && (
-                <g>
+            {top && createPortal(
+                <g className={`transition-opacity duration-300 ${showPreview ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}>
                     <foreignObject
-                        x={artefact.attributes.point.x + 20}
-                        y={artefact.attributes.point.y - 60}
-                        width={'200'}
-                        height={'600'}
+                        x={artefact.attributes.point.x - 100}
+                        y={artefact.attributes.point.y - 100}
+                        width={200}
+                        height={600}
                     >
-                        <Link to={`/artefacts/${artefact?.id}`}
-                              onMouseEnter={() => setShowPreview(true)}
-                              onMouseLeave={() => setShowPreview(false)}
-                        >
+                        <Link to={`/artefacts/${artefact?.id}`}>
                             <ArtefactPreviewComponent artefact={artefact}/>
                         </Link>
-
                     </foreignObject>
-                </g>
+                </g>,
+                top
             )}
         </svg>
     );
