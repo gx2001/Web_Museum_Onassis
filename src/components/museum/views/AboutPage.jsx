@@ -1,5 +1,5 @@
 import HomePageImage from '../../../assets/images/initial_background.png';
-
+import espa from "../../../assets/svg/ESPA.svg";
 
 export default function AboutPage() {
 
@@ -10,7 +10,7 @@ export default function AboutPage() {
                 alt="Home Background"
                 className="homepage-bg-img"
             />
-            <div className="homepage-overlay">
+            <div className="homepage-overlay gap-4">
                 <h1 className="homepage-title">Εφαρμογή Εικονικής Περιήγησης </h1>
                 <p className="homepage-desc">
                     Η Ωνάσειος Βιβλιοθήκη καθίσταται ακόμα πιο ελκυστική και προσβάσιμη στο φυσικό επισκέπτη
@@ -22,6 +22,7 @@ export default function AboutPage() {
 
                     Η εφαρμογή είναι διαθέσιμη σε ελληνικά και αγγλικά, μέσω της επιλογής EL ή EN.
                 </p>
+                <img src={espa} alt="" className={'w-100'}/>
             </div>
         </div>
 

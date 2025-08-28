@@ -1,12 +1,11 @@
 import React from 'react';
 import BubbleButton from "./BubbleButton.jsx";
 import floorIcon from '../../assets/svg_icons/floor_view.svg';
-import cube from '../../assets/svg_icons/Icon-Cube.svg';
-import info from '../../assets/svg_icons/info_icon.svg';
-import globe from '../../assets/svg_icons/lang_icon.svg';
+import home from '../../assets/svg_icons/info-borderless-svgrepo-com.svg';
+import globe from '../../assets/svg_icons/globe-2-svgrepo-com.svg';
 import {useArtifacts} from "../museum/provider/ArtifactProvider.jsx";
 import {NavLink, useLocation} from "react-router-dom";
-import OnasisChatbot from "../chatbot/OnasisChatbot.js";
+import artPiece from '../../assets/svg_icons/painting-1-svgrepo-com.svg'
 
 function BubbleButtonNavBar() {
     const {maps, language, setLanguage} = useArtifacts()
@@ -20,7 +19,7 @@ function BubbleButtonNavBar() {
     return (
         <div className={'flex flex-col fixed top-1/2 right-5 z-10000 gap-4 transform -translate-y-1/2 items-center'}>
             <BubbleButton
-                icon={info}
+                icon={home}
                 targetlink={'/'}
                 className={isActive('/') ? 'bg-blue-300' : ''}
             />
@@ -32,7 +31,7 @@ function BubbleButtonNavBar() {
                 />
             ))}
             <BubbleButton
-                icon={cube}
+                icon={artPiece}
                 targetlink={'/artefacts'}
                 className={isActive('/artefacts') ? 'bg-blue-300' : ''}
             />

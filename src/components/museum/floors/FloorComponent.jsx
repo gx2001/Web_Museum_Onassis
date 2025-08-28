@@ -47,9 +47,10 @@ function FloorComponent() {
                 {floorTopDownImage && (
                     <g dangerouslySetInnerHTML={{__html: floorTopDownImage}}/>
                 )}
-                {floorArtefacts.map((artefact) => (
-                    <PointComponent key={artefact.id} artefact={artefact}/>
-                ))}
+
+            {floorArtefacts.map((artefact) => (
+                <PointComponent key={artefact.id} artefact={artefact}/>
+            ))}
             </svg>
         </div>
     );

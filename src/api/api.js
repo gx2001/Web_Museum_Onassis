@@ -2,7 +2,8 @@ const BASE_URL = 'https://inmuseeadmin.onassis.org'
 const API_URL = BASE_URL + '/api';
 
 export async function getMediaByUrl(url) {
-    return await fetch(BASE_URL + url)
+    const response = await fetch(BASE_URL + url);
+    return response.blob()
 }
 
 export function getMediaPath(url) {

@@ -11,7 +11,7 @@ import 'swiper/css/effect-flip';
 import {ReactImageTurntable} from "react-image-turntable";
 import {Canvas} from "@react-three/fiber";
 import {useGLTF, OrbitControls} from "@react-three/drei";
-import {Skeleton} from "@mui/material";
+import {RiSpeedLine, RiSpeedUpLine} from "react-icons/ri";
 
 function Model({url}) {
     const {scene} = useGLTF(url);
@@ -21,13 +21,14 @@ function Model({url}) {
 function ArtefactMediaComponent({artefact}) {
     const medias = artefact.attributes.medias?.data || [];
     const [loading, setLoading] = useState(true)
+    const [speed, setSpeed] = useState(10);
 
     if (medias.length < 1) return (
         <img src={getMediaPath(artefact?.attributes.thumbnail.data.attributes.url)} alt="thumbnail"/>
     )
 
     return (
-        <div className="h-full">
+        <div className="">
             <Swiper
                 modules={[Navigation, Pagination, Scrollbar, A11y, EffectFlip]}
                 slidesPerView={1}
@@ -35,7 +36,6 @@ function ArtefactMediaComponent({artefact}) {
                 pagination={{clickable: true}}
                 scrollbar={{draggable: true}}
                 spaceBetween={30}
-                className="h-full"
             >
                 {loading &&
                     <SwiperSlide>
@@ -49,23 +49,33 @@ function ArtefactMediaComponent({artefact}) {
                     <SwiperSlide key={artefact.attributes.title.en + index}
                                  className="flex items-center justify-center">
                         {media?.attributes.type === 'spin-image' ? (
-                            <ReactImageTurntable
-                                images={media?.attributes?.files?.data?.map(file => getMediaPath(file.attributes.url)) || []}
-                                autoRotate={{disabled: false, interval: 50}}
-                                className="w-full h-full flex items-center justify-center"
-                            />
+                            <div className={'justify-items-center'}>
+                                <ReactImageTurntable
+                                    images={media?.attributes?.files?.data?.map(file => getMediaPath(file.attributes.url)) || []}
+                                    autoRotate={{interval: 50 - speed, disabled: speed === 0}}
+                                />
+                                <div className={'flex gap-2 m-10'}>
+                                    <RiSpeedLine/>
+                                    <input
+                                        type="range"
+                                        min={0}
+                                        max={30}
+                                        step={1}
+                                        value={speed}
+                                        onChange={e => setSpeed(Number(e.target.value))}
+                                    />
+                                </div>
+                            </div>
                         ) : media?.attributes.type === 'model' ? (
                             <Canvas>
-                                <Suspense fallback={null}>
-                                    <Model url={getMediaPath(media?.attributes.files?.data?.[0]?.attributes?.url)}/>
-                                    <ambientLight intensity={1}/>
-                                    <directionalLight position={[10, 10, 5]} intensity={1}/>
-                                    <directionalLight position={[-10, 10, 5]} intensity={1}/>
-                                    <directionalLight position={[10, -10, 5]} intensity={1}/>
-                                    <directionalLight position={[-10, -10, 5]} intensity={1}/>
-                                    <directionalLight position={[0, 0, 10]} intensity={1}/>
-                                    <OrbitControls autoRotate={true} target={[10, 10, 10]}/>
-                                </Suspense>
+                                <Model url={getMediaPath(media?.attributes.files?.data?.[0]?.attributes?.url)}/>
+                                <ambientLight intensity={1}/>
+                                <directionalLight position={[10, 10, 5]} intensity={1}/>
+                                <directionalLight position={[-10, 10, 5]} intensity={1}/>
+                                <directionalLight position={[10, -10, 5]} intensity={1}/>
+                                <directionalLight position={[-10, -10, 5]} intensity={1}/>
+                                <directionalLight position={[0, 0, 10]} intensity={1}/>
+                                <OrbitControls autoRotate={true} target={[10, 10, 10]}/>
                             </Canvas>
                         ) : (
                             <div className="flex justify-center items-center h-full w-full">

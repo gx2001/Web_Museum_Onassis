@@ -1,8 +1,7 @@
 import React from 'react';
 import {useArtifacts} from "../provider/ArtifactProvider.jsx";
-import {getMediaPath} from "../../../api/api.js";
-import {Link} from "react-router-dom";
 import TagComponent from "../tags/TagComponent.jsx";
+import ArtefactCardComponent from "./ArtefactCardComponent.jsx";
 
 function ArtefactListComponent() {
     const {appliedFilters, availableFilters, filteredArtefacts, setAppliedFilters, language} = useArtifacts();
@@ -10,58 +9,59 @@ function ArtefactListComponent() {
 
     const {tags} = availableFilters;
     return (
-        <div>
-            <ul className={'flex justify-center m-5 p-5 flex-wrap gap-3'}>
-                {tags.map(tag => {
-                    const isActive = appliedFilters?.tags?.includes(tag.id);
-                    const handleClick = () => {
-                        const prevTags = appliedFilters?.tags || [];
-                        const newTags = isActive
-                            ? prevTags.filter(id => id !== tag.id)
-                            : [...prevTags, tag.id];
-                        setAppliedFilters({
-                            ...(appliedFilters),
-                            tags: newTags
-                        });
-                    };
-                    return (
-                        <li key={`tag-filter-${tag.id}`}>
-                            <button
-                                onClick={handleClick}
-                                className={` rounded-full transition-all duration-300 transform`}
-                            >
-                                <TagComponent tag={tag} active={isActive}/>
-                            </button>
-                        </li>
-                    );
-                })}
-            </ul>
-            <ul className="flex flex-wrap justify-center">
-                {artefacts?.map((artefact) => (
-                    <Link to={`/artefacts/${artefact.id}`}
-                          key={artefact.id}
-                          className="flex flex-col items-center justify-center rounded-lg m-4
-                                                     hover:scale-120 hover:bg-opacity-1 hover:text-orange-400 transition-all duration-500 ease-in-out drop-shadow-2xl"
-                          style={{
-                              flexBasis: '14%',
-                              backgroundImage: 'url("https://www.transparenttextures.com/patterns/bedge-grunge.png")',
-                              backgroundRepeat: 'repeat',
-                              backgroundSize: 'cover',
-                          }}>
-                        <li>
-                            <img
-                                src={getMediaPath(artefact.attributes.thumbnail.data.attributes.url)}
-                                alt=""
-                                className="w-full h-2/3 rounded object-cover object-center aspect-square"
-                            />
-                            <div className="h-1/3 content-center text-center mt-2 text-l">
-                                <hr/>
-                                {artefact.attributes.title[language]}
-                            </div>
-                        </li>
-                    </Link>
-                ))}
-            </ul>
+        <div className="min-h-screen bg-gradient-to-br from-slate-50 to-stone-100">
+            <div className="bg-white shadow-sm border-b sticky top-0 z-10">
+                <div className="max-w-7xl mx-auto px-6 py-6">
+                    <h1 className="text-3xl font-bold text-gray-900 text-center mb-6">
+                        {language === 'gr' ? 'Συλλογή Εκθεμάτων' : 'Artefact Gallery'}
+                    </h1>
+                    <div className="flex flex-wrap justify-center gap-1">
+                        {tags.map(tag => {
+                            const isActive = appliedFilters?.tags?.includes(tag.id);
+                            const handleClick = () => {
+                                const prevTags = appliedFilters?.tags || [];
+                                const newTags = isActive
+                                    ? prevTags.filter(id => id !== tag.id)
+                                    : [...prevTags, tag.id];
+                                setAppliedFilters({
+                                    ...(appliedFilters),
+                                    tags: newTags
+                                });
+                            };
+                            return (
+                                <button
+                                    key={`tag-filter-${tag.id}`}
+                                    onClick={handleClick}
+                                    className="transform transition-all duration-200 hover:scale-105 focus:outline-none"
+                                >
+                                    <TagComponent tag={tag} active={isActive}/>
+                                </button>
+                            );
+                        })}
+                    </div>
+                </div>
+            </div>
+
+            <div className="max-w-7xl mx-auto px-6 py-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+                    {artefacts?.map((artefact) => (
+                        <ArtefactCardComponent artefact={artefact}/>
+                    ))}
+                </div>
+
+                {artefacts?.length === 0 && (
+                    <div className="text-center py-16">
+                        <div className="text-gray-400 text-lg mb-4">
+                            {language === 'gr' ? 'Δεν βρέθηκαν εκθέματα' : 'No artefacts found'}
+                        </div>
+                        <p className="text-gray-500">
+                            {language === 'gr'
+                                ? 'Δοκιμάστε να αλλάξετε τα φίλτρα για να δείτε περισσότερα αποτελέσματα.'
+                                : 'Try adjusting your filters to see more results.'}
+                        </p>
+                    </div>
+                )}
+            </div>
         </div>
     );
 }
