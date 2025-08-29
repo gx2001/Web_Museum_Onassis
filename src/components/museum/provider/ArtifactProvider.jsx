@@ -29,7 +29,7 @@ export function ArtifactProvider({children}) {
         if (!appliedFilters?.tags?.length) return artefacts;
         return artefacts.filter(artefact => {
             const artefactTagIds = artefact.attributes.tags?.data?.map(tag => tag.id) || [];
-            return appliedFilters.tags.every(tagId => artefactTagIds.includes(tagId));
+            return appliedFilters.tags.some(tagId => artefactTagIds.includes(tagId));
         });
     };
 

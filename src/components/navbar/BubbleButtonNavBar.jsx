@@ -4,7 +4,7 @@ import floorIcon from '../../assets/svg_icons/floor_view.svg';
 import home from '../../assets/svg_icons/info-borderless-svgrepo-com.svg';
 import globe from '../../assets/svg_icons/globe-2-svgrepo-com.svg';
 import {useArtifacts} from "../museum/provider/ArtifactProvider.jsx";
-import {NavLink, useLocation} from "react-router-dom";
+import {useLocation} from "react-router-dom";
 import artPiece from '../../assets/svg_icons/painting-1-svgrepo-com.svg'
 
 function BubbleButtonNavBar() {
